@@ -1,0 +1,61 @@
+<!-- formulario.html -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>RHPLAN - Cadastro</title>
+   <link rel="stylesheet" href="css/estilo.css">
+   <script src="js/script.js" defer></script>
+</head>
+<body>
+   <div class="container fade-in">
+       <img src="img/logo.png" alt="RHPlan" class="logo slide-down">
+       <h2 class="fade-in-delay">Cadastro de Funcionário</h2>
+       <form action="processa.php" method="POST" onsubmit="return validarFormular">
+           <input type="text" name="nome" placeholder="Nome Completo" required>
+           <input type="email" name="email" placeholder="Email" required>
+           <input type="text" name="cpf" placeholder="CPF" required>
+           <input type="text" name="cargo" placeholder="Cargo" required>
+           <input type="text" name="disponibilidade" placeholder="Manhã, tarde, noite ou Integral" required>
+           <h2>Experiência Profissional</h2>
+           <label>Você possui experiência?</label>
+      <select name="tem_experiencia" id="tem_experiencia" onchange="toggleExperiencia()" required>
+        <option value="">Selecione</option>
+        <option value="sim">Sim</option>
+        <option value="nao">Não</option>
+      </select>
+
+      <div id="campos_experiencia" style="display:none;">
+        <input type="text" name="empresa" placeholder="Empresa anterior">
+        <input type="text" name="cargo_anterior" placeholder="Cargo exercido">
+        <input type="text" name="periodo" placeholder="Período (ex: 2020-2023)">
+        <textarea name="atividades" placeholder="Principais atividades"></textarea>
+
+        <label>Nível de experiência</label>
+        <select name="nivel">
+          <option>Iniciante</option>
+          <option>Intermediário</option>
+          <option>Avançado</option>
+        </select>
+
+        <textarea name="habilidades" placeholder="Habilidades"></textarea>
+        <textarea name="motivo_saida" placeholder="Motivo da saída"></textarea>
+
+        <label>Está trabalhando atualmente?</label>
+        <select name="trabalhando">
+          <option>Sim</option>
+          <option>Não</option>
+        </select>
+
+        <textarea name="problema" placeholder="Descreva um problema que resolveu no trabalho"></textarea>
+
+      </div>
+      <label>Código de validação</label>
+        <input type="text" name="codigo" id="codigo" placeholder="Digite o código fornecido" required>
+
+       <button type="submit" class="btn">Enviar</button>
+       </form>
+   </div>
+</body>
+</html>
